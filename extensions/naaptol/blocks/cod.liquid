@@ -1,0 +1,20 @@
+{% if request.page_type == 'product' or request.page_type == 'cart' %}
+  {% if cart.currency.iso_code == 'INR' %}
+    <naaptol-cod data-product="{{ product.id }}" data-variant="{{ product.selected_or_first_available_variant.id }}" style="display:block;--nc:{{ block.settings.color }}" {{ block.shopify_attributes }}>
+      <button type="button" class="nc-buy">{{ block.settings.label | escape }}</button>
+      <script type="application/json">{{ product.variants | json }}</script>
+    </naaptol-cod>
+  {% endif %}
+{% endif %}
+{% schema %}
+{
+  "name":"Naaptol COD",
+  "target":"section",
+  "javascript":"cod.js",
+  "stylesheet":"cod.css",
+  "settings":[
+    {"type":"text","id":"label","label":"Button text","default":"Buy now • Cash on delivery"},
+    {"type":"color","id":"color","label":"Button colour","default":"#006557"}
+  ]
+}
+{% endschema %}

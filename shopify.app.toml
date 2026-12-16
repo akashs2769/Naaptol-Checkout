@@ -1,0 +1,18 @@
+client_id = "REPLACE_CLIENT_ID"
+name = "Naaptol Checkout"
+application_url = "https://REPLACE_HOST/"
+embedded = false
+
+[access_scopes]
+scopes = "write_app_proxy,write_draft_orders,read_products,read_inventory,read_orders"
+
+[auth]
+redirect_urls = ["https://REPLACE_HOST/auth/callback"]
+
+[webhooks]
+api_version = "2026-07"
+
+[app_proxy]
+url = "/proxy"
+subpath = "naaptol"
+prefix = "apps"
